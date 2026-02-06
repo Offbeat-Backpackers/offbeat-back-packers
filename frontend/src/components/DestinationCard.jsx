@@ -1,13 +1,15 @@
-import { Link } from 'react-router-dom';
 import { MapPin, Calendar, ArrowRight } from 'lucide-react';
 
-const DestinationCard = ({ destination, size = 'normal' }) => {
+const DestinationCard = ({ destination, size = 'normal', onClick }) => {
   const isLarge = size === 'large';
 
   return (
-    <Link
-      to={`/destinations?id=${destination.id}`}
-      className={`group relative overflow-hidden rounded-2xl ${
+    <div
+      onClick={onClick}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => e.key === 'Enter' && onClick?.()}
+      className={`group relative overflow-hidden rounded-2xl cursor-pointer ${
         isLarge ? 'aspect-[4/3] md:aspect-[16/9]' : 'aspect-[4/3]'
       }`}
       data-testid={`destination-card-${destination.id}`}
@@ -62,7 +64,7 @@ const DestinationCard = ({ destination, size = 'normal' }) => {
           <ArrowRight className="w-5 h-5 text-[#0055FF]" strokeWidth={2} />
         </div>
       </div>
-    </Link>
+    </div>
   );
 };
 
