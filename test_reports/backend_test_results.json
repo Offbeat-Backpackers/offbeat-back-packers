@@ -1,0 +1,199 @@
+{
+  "summary": {
+    "total_tests": 27,
+    "passed_tests": 27,
+    "success_rate": 100.0,
+    "timestamp": "2026-02-06T06:39:49.171546"
+  },
+  "detailed_results": [
+    {
+      "test_name": "Root endpoint",
+      "success": true,
+      "details": "Status: running",
+      "response_data": null,
+      "timestamp": "2026-02-06T06:39:47.641458"
+    },
+    {
+      "test_name": "Health check",
+      "success": true,
+      "details": "Status: healthy",
+      "response_data": null,
+      "timestamp": "2026-02-06T06:39:47.680886"
+    },
+    {
+      "test_name": "Database seeding",
+      "success": true,
+      "details": "Seeded: {'destinations': 6, 'hostels': 3, 'experiences': 4, 'stories': 3, 'testimonials': 3}",
+      "response_data": null,
+      "timestamp": "2026-02-06T06:39:47.722700"
+    },
+    {
+      "test_name": "Get all destinations",
+      "success": true,
+      "details": "Found 6 destinations",
+      "response_data": null,
+      "timestamp": "2026-02-06T06:39:47.761205"
+    },
+    {
+      "test_name": "Filter destinations by country",
+      "success": true,
+      "details": "Found 6 destinations in India",
+      "response_data": null,
+      "timestamp": "2026-02-06T06:39:47.813064"
+    },
+    {
+      "test_name": "Filter destinations by vibe",
+      "success": true,
+      "details": "Found 3 adventure destinations",
+      "response_data": null,
+      "timestamp": "2026-02-06T06:39:47.850300"
+    },
+    {
+      "test_name": "Get single destination",
+      "success": true,
+      "details": "Retrieved: Manali",
+      "response_data": null,
+      "timestamp": "2026-02-06T06:39:47.889990"
+    },
+    {
+      "test_name": "Get all hostels",
+      "success": true,
+      "details": "Found 3 hostels",
+      "response_data": null,
+      "timestamp": "2026-02-06T06:39:47.930772"
+    },
+    {
+      "test_name": "Filter hostels by destination",
+      "success": true,
+      "details": "Found 1 hostels",
+      "response_data": null,
+      "timestamp": "2026-02-06T06:39:47.966650"
+    },
+    {
+      "test_name": "Get featured hostels",
+      "success": true,
+      "details": "Found 3 featured hostels",
+      "response_data": null,
+      "timestamp": "2026-02-06T06:39:48.007114"
+    },
+    {
+      "test_name": "Get single hostel",
+      "success": true,
+      "details": "Retrieved: Mountain Tribe Hostel",
+      "response_data": null,
+      "timestamp": "2026-02-06T06:39:48.046984"
+    },
+    {
+      "test_name": "Get all experiences",
+      "success": true,
+      "details": "Found 4 experiences",
+      "response_data": null,
+      "timestamp": "2026-02-06T06:39:48.085607"
+    },
+    {
+      "test_name": "Filter experiences by destination",
+      "success": true,
+      "details": "Found 1 experiences",
+      "response_data": null,
+      "timestamp": "2026-02-06T06:39:48.121677"
+    },
+    {
+      "test_name": "Filter experiences by category",
+      "success": true,
+      "details": "Found 3 adventure experiences",
+      "response_data": null,
+      "timestamp": "2026-02-06T06:39:48.162161"
+    },
+    {
+      "test_name": "Get single experience",
+      "success": true,
+      "details": "Retrieved: Sunrise Trek to Bijli Mahadev",
+      "response_data": null,
+      "timestamp": "2026-02-06T06:39:48.197949"
+    },
+    {
+      "test_name": "Get all stories",
+      "success": true,
+      "details": "Found 3 stories",
+      "response_data": null,
+      "timestamp": "2026-02-06T06:39:48.237298"
+    },
+    {
+      "test_name": "Filter stories by destination",
+      "success": true,
+      "details": "Found 1 stories",
+      "response_data": null,
+      "timestamp": "2026-02-06T06:39:48.272976"
+    },
+    {
+      "test_name": "Get single story",
+      "success": true,
+      "details": "Retrieved: How Manali Changed My Life",
+      "response_data": null,
+      "timestamp": "2026-02-06T06:39:48.311572"
+    },
+    {
+      "test_name": "Get testimonials",
+      "success": true,
+      "details": "Found 3 testimonials",
+      "response_data": null,
+      "timestamp": "2026-02-06T06:39:48.350350"
+    },
+    {
+      "test_name": "User registration",
+      "success": true,
+      "details": "User ID: 0900e620-6800-431a-a7af-fe49089c2eaf",
+      "response_data": null,
+      "timestamp": "2026-02-06T06:39:48.645689"
+    },
+    {
+      "test_name": "User login",
+      "success": true,
+      "details": "Token received: True",
+      "response_data": null,
+      "timestamp": "2026-02-06T06:39:48.907901"
+    },
+    {
+      "test_name": "Get current user",
+      "success": true,
+      "details": "User: Test User",
+      "response_data": null,
+      "timestamp": "2026-02-06T06:39:48.943876"
+    },
+    {
+      "test_name": "Create booking",
+      "success": true,
+      "details": "Booking ID: 6e4181cb-d521-434b-a610-931010b24a13",
+      "response_data": null,
+      "timestamp": "2026-02-06T06:39:49.005440"
+    },
+    {
+      "test_name": "Get booking details",
+      "success": true,
+      "details": "Confirmation: OBP-8F4E957B",
+      "response_data": null,
+      "timestamp": "2026-02-06T06:39:49.040467"
+    },
+    {
+      "test_name": "Get user bookings",
+      "success": true,
+      "details": "Found 0 bookings",
+      "response_data": null,
+      "timestamp": "2026-02-06T06:39:49.075683"
+    },
+    {
+      "test_name": "Create review",
+      "success": true,
+      "details": "Review ID: 55d93034-d975-4b13-9179-76feab13febf",
+      "response_data": null,
+      "timestamp": "2026-02-06T06:39:49.134107"
+    },
+    {
+      "test_name": "Get hostel reviews",
+      "success": true,
+      "details": "Found 1 reviews",
+      "response_data": null,
+      "timestamp": "2026-02-06T06:39:49.171335"
+    }
+  ]
+}
