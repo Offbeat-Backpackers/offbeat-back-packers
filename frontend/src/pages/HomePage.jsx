@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, Shield, Users, Heart, MapPin, Star, ChevronRight } from 'lucide-react';
 import { getDestinations, getTestimonials, seedDatabase } from '../lib/api';
 import DestinationCard from '../components/DestinationCard';
@@ -182,11 +182,12 @@ const HomePage = () => {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {destinations.slice(0, 3).map((destination, index) => (
-                <DestinationCard 
-                  key={destination.id} 
-                  destination={destination}
-                  size={index === 0 ? 'large' : 'normal'}
-                />
+                <Link to={`/destinations?id=${destination.id}`} key={destination.id}>
+                  <DestinationCard 
+                    destination={destination}
+                    size={index === 0 ? 'large' : 'normal'}
+                  />
+                </Link>
               ))}
             </div>
           )}
