@@ -1,9 +1,9 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Calendar as CalendarIcon, Users, Loader2, CheckCircle } from 'lucide-react';
+import { Calendar as CalendarIcon, Users, Loader2, CheckCircle, CreditCard, Shield } from 'lucide-react';
 import { format, differenceInDays, addDays } from 'date-fns';
 import { toast } from 'sonner';
-import { createBooking } from '../lib/api';
+import { createBooking, getBooking } from '../lib/api';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Label } from './ui/label';
@@ -21,10 +21,13 @@ import {
   SelectValue,
 } from './ui/select';
 
+const API = process.env.REACT_APP_BACKEND_URL;
+
 const BookingWidget = ({ hostel }) => {
   const navigate = useNavigate();
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
+  const [paymentConfig, setPaymentConfig] = useState(null);
   
   const [checkIn, setCheckIn] = useState(null);
   const [checkOut, setCheckOut] = useState(null);
@@ -41,12 +44,145 @@ const BookingWidget = ({ hostel }) => {
     ? selectedRoom.price_per_night * nights * guests 
     : 0;
 
+  // Load Razorpay script
+  useEffect(() => {
+    const script = document.createElement('script');
+    script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    script.async = true;
+    document.body.appendChild(script);
+    
+    // Fetch payment config
+    fetch(`${API}/api/payments/config`)
+      .then(res => res.json())
+      .then(data => setPaymentConfig(data))
+      .catch(err => console.error('Failed to load payment config:', err));
+    
+    return () => {
+      document.body.removeChild(script);
+    };
+  }, []);
+
   const handleRoomSelect = (roomId) => {
     const room = hostel.rooms?.find(r => r.id === roomId);
     setSelectedRoom(room);
   };
 
+  const initiatePayment = async (bookingId, amount) => {
+    try {
+      // Create Razorpay order
+      const orderResponse = await fetch(`${API}/api/payments/create-order`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ booking_id: bookingId, amount })
+      });
+      
+      const order = await orderResponse.json();
+      
+      if (!order.id) {
+        throw new Error('Failed to create payment order');
+      }
+
+      // Razorpay checkout options
+      const options = {
+        key: paymentConfig?.key_id || order.key_id,
+        amount: order.amount,
+        currency: order.currency || 'INR',
+        name: 'Offbeat Packers',
+        description: `Booking at ${hostel.name}`,
+        order_id: order.id,
+        handler: async function (response) {
+          // Verify payment
+          try {
+            const verifyResponse = await fetch(`${API}/api/payments/verify`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+                booking_id: bookingId
+              })
+            });
+            
+            const result = await verifyResponse.json();
+            
+            if (result.status === 'success') {
+              toast.success('Payment successful! Booking confirmed! 🎉');
+              navigate(`/booking/confirmation/${bookingId}`);
+            } else {
+              toast.error('Payment verification failed');
+            }
+          } catch (error) {
+            console.error('Verification error:', error);
+            toast.error('Payment verification failed');
+          }
+        },
+        prefill: {
+          name: guestName,
+          email: guestEmail,
+          contact: guestPhone
+        },
+        theme: {
+          color: '#0055FF'
+        },
+        modal: {
+          ondismiss: function() {
+            setLoading(false);
+            toast.info('Payment cancelled');
+          }
+        }
+      };
+
+      // Open Razorpay checkout
+      const razorpay = new window.Razorpay(options);
+      razorpay.on('payment.failed', function (response) {
+        toast.error(`Payment failed: ${response.error.description}`);
+        setLoading(false);
+      });
+      razorpay.open();
+      
+    } catch (error) {
+      console.error('Payment error:', error);
+      toast.error('Failed to initiate payment');
+      setLoading(false);
+    }
+  };
+
   const handleBooking = async () => {
+    if (!checkIn || !checkOut || !selectedRoom || !guestName || !guestEmail) {
+      toast.error('Please fill in all required fields');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      // Create booking
+      const response = await createBooking({
+        hostel_id: hostel.id,
+        room_id: selectedRoom.id,
+        check_in: checkIn.toISOString(),
+        check_out: checkOut.toISOString(),
+        guests,
+        guest_name: guestName,
+        guest_email: guestEmail,
+        guest_phone: guestPhone,
+        special_requests: specialRequests
+      });
+      
+      const booking = response.data;
+      
+      // Initiate payment
+      await initiatePayment(booking.id, booking.total_price);
+      
+    } catch (error) {
+      console.error('Booking error:', error);
+      toast.error(error.response?.data?.detail || 'Booking failed. Please try again.');
+      setLoading(false);
+    }
+  };
+
+  // For test mode - allow booking without payment
+  const handleTestBooking = async () => {
     if (!checkIn || !checkOut || !selectedRoom || !guestName || !guestEmail) {
       toast.error('Please fill in all required fields');
       return;
@@ -66,11 +202,35 @@ const BookingWidget = ({ hostel }) => {
         special_requests: specialRequests
       });
       
-      toast.success('Booking confirmed! 🎉');
-      navigate(`/booking/confirmation/${response.data.id}`);
+      const booking = response.data;
+      
+      // In test mode, simulate payment verification
+      if (paymentConfig?.test_mode) {
+        const verifyResponse = await fetch(`${API}/api/payments/verify`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            razorpay_order_id: `order_mock_${Date.now()}`,
+            razorpay_payment_id: `pay_mock_${Date.now()}`,
+            razorpay_signature: 'mock_signature',
+            booking_id: booking.id
+          })
+        });
+        
+        const result = await verifyResponse.json();
+        
+        if (result.status === 'success') {
+          toast.success('Booking confirmed! 🎉');
+          navigate(`/booking/confirmation/${booking.id}`);
+        }
+      } else {
+        // Real payment flow
+        await initiatePayment(booking.id, booking.total_price);
+      }
+      
     } catch (error) {
+      console.error('Booking error:', error);
       toast.error(error.response?.data?.detail || 'Booking failed. Please try again.');
-    } finally {
       setLoading(false);
     }
   };
@@ -83,7 +243,7 @@ const BookingWidget = ({ hostel }) => {
           <span className="text-sm text-zinc-500">From</span>
           <div className="flex items-baseline gap-1">
             <span className="text-3xl font-bold text-zinc-900">
-              ${hostel.rooms?.[0]?.price_per_night || 0}
+              ₹{hostel.rooms?.[0]?.price_per_night || 0}
             </span>
             <span className="text-zinc-500">/night</span>
           </div>
@@ -191,7 +351,7 @@ const BookingWidget = ({ hostel }) => {
                       <p className="font-medium text-zinc-900">{room.name}</p>
                       <p className="text-sm text-zinc-500 capitalize">{room.type} • {room.beds} beds</p>
                     </div>
-                    <p className="font-semibold text-[#0055FF]">${room.price_per_night}/night</p>
+                    <p className="font-semibold text-[#0055FF]">₹{room.price_per_night}/night</p>
                   </div>
                 </button>
               ))}
@@ -203,13 +363,13 @@ const BookingWidget = ({ hostel }) => {
             <div className="border-t border-zinc-100 pt-4 mb-4">
               <div className="flex justify-between text-sm mb-2">
                 <span className="text-zinc-600">
-                  ${selectedRoom.price_per_night} x {nights} nights x {guests} guests
+                  ₹{selectedRoom.price_per_night} x {nights} nights x {guests} guests
                 </span>
-                <span className="text-zinc-900">${totalPrice}</span>
+                <span className="text-zinc-900">₹{totalPrice.toLocaleString()}</span>
               </div>
               <div className="flex justify-between font-semibold text-lg">
                 <span>Total</span>
-                <span className="text-[#0055FF]">${totalPrice}</span>
+                <span className="text-[#0055FF]">₹{totalPrice.toLocaleString()}</span>
               </div>
             </div>
           )}
@@ -253,13 +413,14 @@ const BookingWidget = ({ hostel }) => {
               />
             </div>
             <div>
-              <Label className="text-zinc-600 text-sm mb-2 block">Phone</Label>
+              <Label className="text-zinc-600 text-sm mb-2 block">Phone *</Label>
               <Input
                 type="tel"
                 value={guestPhone}
                 onChange={(e) => setGuestPhone(e.target.value)}
                 placeholder="Enter your phone"
                 className="h-12 border-zinc-200"
+                required
                 data-testid="guest-phone-input"
               />
             </div>
@@ -295,9 +456,21 @@ const BookingWidget = ({ hostel }) => {
               </div>
               <div className="flex justify-between font-semibold pt-2 border-t border-zinc-200">
                 <span>Total</span>
-                <span className="text-[#0055FF]">${totalPrice}</span>
+                <span className="text-[#0055FF]">₹{totalPrice.toLocaleString()}</span>
               </div>
             </div>
+          </div>
+
+          {/* Payment Methods Info */}
+          <div className="flex items-center gap-2 mb-4 text-sm text-zinc-500">
+            <CreditCard className="w-4 h-4" />
+            <span>Cards, UPI, Wallets, NetBanking accepted</span>
+          </div>
+
+          {/* Security Badge */}
+          <div className="flex items-center gap-2 mb-6 text-sm text-green-600">
+            <Shield className="w-4 h-4" />
+            <span>100% secure payment with Razorpay</span>
           </div>
 
           <div className="flex gap-3">
@@ -309,8 +482,8 @@ const BookingWidget = ({ hostel }) => {
               Back
             </Button>
             <Button
-              onClick={handleBooking}
-              disabled={loading || !guestName || !guestEmail}
+              onClick={handleTestBooking}
+              disabled={loading || !guestName || !guestEmail || !guestPhone}
               className="flex-1 h-14 bg-[#0055FF] hover:bg-[#0044CC] text-white rounded-xl"
               data-testid="confirm-booking-btn"
             >
@@ -318,8 +491,8 @@ const BookingWidget = ({ hostel }) => {
                 <Loader2 className="w-5 h-5 animate-spin" />
               ) : (
                 <>
-                  <CheckCircle className="w-5 h-5 mr-2" />
-                  Confirm Booking
+                  <CreditCard className="w-5 h-5 mr-2" />
+                  Pay ₹{totalPrice.toLocaleString()}
                 </>
               )}
             </Button>
