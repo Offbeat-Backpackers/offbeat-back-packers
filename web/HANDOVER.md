@@ -5,7 +5,9 @@ Do this in the **client's own Cloudflare account**. Moving a Worker and its data
 ## 1. Domain
 In Cloudflare, add `offbeatbackpackers.com` as a site. At the company where the domain was bought, replace the nameservers with the two Cloudflare gives you. Wait until Cloudflare shows the domain as **Active**.
 
-If the domain already receives email, check that its MX and TXT records were copied across before changing nameservers.
+On 24 December 2026 the domain used GoDaddy's nameservers (`ns69` and `ns70.domaincontrol.com`) and had no email (MX) records, so the change is made in GoDaddy under **Domain > DNS > Nameservers**.
+
+If email has been added since, check that its MX and TXT records were copied across before changing nameservers.
 
 ## 2. Database (once)
 ```
@@ -23,7 +25,7 @@ npm run deploy
 This gives you a `workers.dev` address. Open it and send a test through both forms.
 
 ## 4. Connect the domain
-In `wrangler.jsonc`, uncomment the `routes` line (add a comma after the line above it) and run `npm run deploy` again. If Cloudflare says a DNS record already exists for the domain, remove the old A, AAAA or CNAME record for the bare domain first.
+In `wrangler.jsonc`, uncomment the `routes` line (add a comma after the line above it) and run `npm run deploy` again. If Cloudflare says a DNS record already exists for the domain, remove the old A, AAAA or CNAME record for the bare domain first. Cloudflare will probably import two GoDaddy A records, `13.248.243.5` and `76.223.105.230`; those are the ones to remove.
 
 Then set up `www`: **Rules > Redirect Rules > Create**, choose the "Redirect from WWW to root" template and deploy it. It needs a proxied DNS record for `www`; Cloudflare offers to add one.
 
