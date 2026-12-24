@@ -3,6 +3,7 @@ title: "Packing for a change of plan"
 summary: "A short list for people who don’t know where they’ll be on Thursday."
 date: "2026-12-22"
 author: "Offbeat Backpackers"
+photo: "hikers"
 ---
 
 Most packing lists assume you know what's going to happen. This one assumes you don't.

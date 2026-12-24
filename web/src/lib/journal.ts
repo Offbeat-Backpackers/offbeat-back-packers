@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { marked } from "marked";
+import { photos, type PhotoName } from "@/components/Photo";
 
 const dir = path.join(process.cwd(), "content/journal");
 
@@ -12,6 +13,7 @@ export interface Post {
   date: string;
   author: string;
   minutes: number;
+  photo: PhotoName;
   html: string;
 }
 
@@ -22,14 +24,16 @@ export function getPosts(): Post[] {
     .filter((f) => f.endsWith(".md"))
     .map((file) => {
       const { data, content } = matter(fs.readFileSync(path.join(dir, file), "utf8"));
-      for (const key of ["title", "summary", "date", "author"])
+      for (const key of ["title", "summary", "date", "author", "photo"])
         if (typeof data[key] !== "string") throw new Error(`${file}: "${key}" is missing, or needs quotes`);
+      if (!(data.photo in photos)) throw new Error(`${file}: no photo called "${data.photo}"`);
       return {
         slug: file.replace(/\.md$/, ""),
         title: data.title,
         summary: data.summary,
         date: data.date,
         author: data.author,
+        photo: data.photo as PhotoName,
         minutes: Math.max(1, Math.round(content.split(/\s+/).length / 220)),
         html: marked.parse(content, { async: false }),
       };

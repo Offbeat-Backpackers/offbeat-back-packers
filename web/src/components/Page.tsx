@@ -25,7 +25,7 @@ function Footer() {
   return (
     <footer className="overflow-hidden bg-bottle text-white">
       <div className="wrap grid gap-12 pt-20 md:grid-cols-4">
-        <p className="max-w-xs md:col-span-2">Offbeat Backpackers is a hostel company in the making. We aren’t open and we don’t take bookings yet.</p>
+        <p className="max-w-xs md:col-span-2">Offbeat Backpackers is a hostel company in the making. We aren’t open and we don’t take bookings yet. Photos are free-licence images from Unsplash, not our hostels or guests.</p>
         <nav aria-label="Footer" className="grid content-start gap-2 font-display text-xl font-semibold md:translate-y-8">
           {nav.map((n) => <Link key={n.href} href={n.href} className="w-fit py-1 hover:underline">{n.label}</Link>)}
         </nav>

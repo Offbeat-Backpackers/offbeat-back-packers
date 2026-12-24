@@ -16,10 +16,10 @@ npm run deploy     # build, update the database, publish
 |---|---|
 | Contact email and social links | `src/lib/site.ts` |
 | A hostel or a planned place | `src/lib/places.ts` |
-| Journal posts | Add a `.md` file to `content/journal`, copying the top block of an existing one |
+| Journal posts | Add a `.md` file to `content/journal`, copying the top block of an existing one (`photo` is a name from `Photo.tsx`) |
 | Page wording | `src/app/<page>/page.tsx` |
 | Colours and type | the `@theme` block in `src/app/globals.css` |
-| Drawings | `src/components/scenes.tsx` |
+| Photos | replace a file in `public/photos` (same name), and its description in `src/components/Photo.tsx` |
 
 ### Places and booking
 Each place has a status: `dreaming`, `scouting`, `building` or `open`. The book button appears only when a place is `open` and has a `bookingUrl`. The build stops if a place that isn't open has a `bookingUrl`.
@@ -31,3 +31,5 @@ Each place has a status: `dreaming`, `scouting`, `building` or `open`. The book 
 4. Anek Latin for headlines, Hanken Grotesk for reading. Stretch or squeeze a word only in a headline.
 5. Movement snaps once, then stops.
 6. Short sentences, real nouns, dry humour. No "tribe", "wanderlust", "hidden gems" or "vibes". Never claim what isn't true yet.
+
+The photos are from Unsplash under its free licence. They are stand-ins: replace them with your own as soon as you have them, and never caption them as Offbeat hostels or guests.

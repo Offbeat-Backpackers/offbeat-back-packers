@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GetInEarly } from "@/components/GetInEarly";
+import { Photo } from "@/components/Photo";
 import { Page } from "@/components/Page";
 import { Mark } from "@/components/Wordmark";
 
@@ -30,6 +31,9 @@ export default function Story() {
         </div>
       </div>
     }>
+      <div className="grid grid-cols-3 gap-2 bg-bottle md:gap-3" >
+        {(["campfire", "arms", "tent"] as const).map((name, i) => <Photo key={name} name={name} className={`aspect-[3/4] w-full md:aspect-[4/3] ${i === 1 ? "translate-y-8" : ""}`} />)}
+      </div>
       <section className="band bg-white">
         <div className="wrap">
           <h2 className="title max-w-[14ch]">What we believe a hostel is for</h2>

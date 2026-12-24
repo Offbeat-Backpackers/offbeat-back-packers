@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GetInEarly } from "@/components/GetInEarly";
 import { Page } from "@/components/Page";
-import { TerrainScene } from "@/components/scenes";
+import { Photo } from "@/components/Photo";
+import { terrains } from "@/lib/terrain";
 import { allPlaces, statuses, statusOf } from "@/lib/places";
 
 export const dynamicParams = false;
@@ -41,7 +42,7 @@ export default async function PlacePage({ params }: Props) {
             <p className="mt-10 max-w-md text-lg">{status.meaning}</p>
             {open && place.bookingUrl && <a className="btn mt-8 bg-rani text-white" href={place.bookingUrl}>Book a bed</a>}
           </div>
-          <svg viewBox="0 0 300 400" className="w-full max-w-lg justify-self-end" aria-hidden><g transform="translate(0 -90)"><TerrainScene id={place.terrain} /></g></svg>
+          <Photo name={terrains.find((t) => t.id === place.terrain)!.photo} className="aspect-[3/4] w-full max-w-lg rotate-2 justify-self-end border-8 border-white shadow-xl" />
         </div>
       </>
     }>

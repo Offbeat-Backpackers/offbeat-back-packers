@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GetInEarly } from "@/components/GetInEarly";
+import { Photo } from "@/components/Photo";
 import { Page } from "@/components/Page";
 import { formatDate, getPost, getPosts } from "@/lib/journal";
 import { site } from "@/lib/site";
@@ -30,6 +31,7 @@ export default async function PostPage({ params }: Props) {
         <p className="mt-8 max-w-2xl text-xl md:text-2xl">{post.summary}</p>
       </div>
     }>
+      <div className="wrap -mb-10 pt-10"><Photo name={post.photo} eager className="aspect-[21/9] min-h-56 w-full" /></div>
       <article className="band wrap grid gap-10 lg:grid-cols-4">
         <p>{post.author}<br />{formatDate(post.date)}<br />{post.minutes} min read</p>
         <div className="lg:col-span-3">

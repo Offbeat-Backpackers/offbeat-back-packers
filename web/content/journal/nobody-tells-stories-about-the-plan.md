@@ -3,6 +3,7 @@ title: "Nobody tells stories about the plan"
 summary: "Why we named a hostel company after the beat that lands in the wrong place."
 date: "2026-12-23"
 author: "Offbeat Backpackers"
+photo: "van"
 ---
 
 Think of the last travel story someone told you properly, with their hands.

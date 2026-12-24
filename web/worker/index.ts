@@ -10,7 +10,7 @@ interface Env {
   NOTIFY_TO?: string;
 }
 
-const TERRAINS = ["hills", "coast", "desert", "river"];
+const TERRAINS = ["hills", "coast", "river", "city"];
 const TOPICS = ["hello", "partnership", "property", "press", "privacy"];
 const EMAIL = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/;
 const MAX_BODY = 10_000;

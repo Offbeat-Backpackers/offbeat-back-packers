@@ -3,6 +3,7 @@ title: "How to walk into a common room alone"
 summary: "The hardest ten metres of any solo trip, and six ways to cross them."
 date: "2026-12-24"
 author: "Offbeat Backpackers"
+photo: "laugh"
 ---
 
 You can plan the train, the bed and the weather. Nobody plans the moment you stand in a doorway holding a towel, looking at a room of people who all seem to know each other.

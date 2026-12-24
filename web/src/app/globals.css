@@ -53,6 +53,17 @@
 .plan-anim[data-on="true"] .plan-line { background-size: 100% 0.07em; opacity: 0.6; }
 .plan-anim[data-on="true"] .plan-new { opacity: 1; transform: none; }
 
+/* Tilted labels, moving ribbons and taped photos. */
+:root { --slat-gap: 0.375rem; }
+@media (min-width: 48rem) { :root { --slat-gap: 0.75rem; } }
+@utility sticker { @apply px-4 py-2 font-display text-lg font-extrabold shadow-[5px_5px_0_rgb(0_0_0/0.35)] md:text-2xl; }
+.ticker { animation: slide 28s linear infinite; }
+.ticker-reverse { animation-direction: reverse; }
+@keyframes slide { to { transform: translateX(-100%); } }
+html[data-paused] .ticker { animation-play-state: paused; }
+.snap-card { @apply bg-white p-3 pb-5 text-bottle shadow-[0_14px_30px_rgb(12_59_46/0.25)] transition-transform duration-300 ease-beat hover:rotate-0 hover:scale-[1.04]; }
+.tape::before { content: ""; position: absolute; top: -0.8rem; left: 50%; width: 6rem; height: 1.7rem; translate: -50% 0; rotate: -4deg; background: rgb(227 240 75 / 0.85); }
+
 .prose { @apply text-[19px] leading-[1.7]; }
 .prose > * + * { margin-top: 1.2em; }
 .prose h2 { @apply text-[2rem] leading-none; margin-top: 1.7em; }

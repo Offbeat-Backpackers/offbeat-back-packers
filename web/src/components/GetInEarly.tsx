@@ -1,15 +1,20 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { terrains, type Terrain } from "@/lib/terrain";
 import { Honeypot } from "./Honeypot";
-import { TerrainScene } from "./scenes";
+import { Photo } from "./Photo";
 import { useForm } from "./useForm";
 
 /** The main conversion: pick a kind of place by dropping its window, then sign up. */
 export function GetInEarly() {
-  const [terrain, setTerrain] = useState<Terrain>("desert");
+  const [terrain, setTerrain] = useState<Terrain>("river");
   const { state, onSubmit, sending } = useForm("/api/subscribe");
+  useEffect(() => {
+    const pick = (e: Event) => setTerrain((e as CustomEvent<Terrain>).detail);
+    window.addEventListener("terrain", pick);
+    return () => window.removeEventListener("terrain", pick);
+  }, []);
   return (
     <section id="get-in-early" className="band bg-nimbu text-bottle">
       <form onSubmit={onSubmit} className="wrap grid gap-12 lg:grid-cols-[7fr_5fr] lg:gap-20">
@@ -19,7 +24,7 @@ export function GetInEarly() {
             {terrains.map((t) => (
               <label key={t.id} className="bar relative cursor-pointer has-focus-visible:outline-4 has-focus-visible:-outline-offset-4 has-focus-visible:outline-white" data-off={terrain === t.id}>
                 <input type="radio" name="terrain" value={t.id} checked={terrain === t.id} onChange={() => setTerrain(t.id)} className="sr-only" />
-                <svg viewBox="0 0 300 540" preserveAspectRatio="xMidYMax slice" aria-hidden><TerrainScene id={t.id} /></svg>
+                <Photo name={t.photo} decorative className="h-full w-full" />
                 <span className={`absolute inset-x-0 bottom-0 px-2 py-2 text-center font-display text-lg font-bold md:text-2xl ${terrain === t.id ? "bg-bottle text-white" : "bg-chalk"}`}>{t.label}</span>
               </label>
             ))}
