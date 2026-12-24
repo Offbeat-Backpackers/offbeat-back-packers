@@ -1,0 +1,29 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "offbeat-backpackers",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    // database_id is filled in by the one-time setup. See HANDOVER.md, step 2.
+    { "binding": "DB", "database_name": "offbeat-backpackers", "migrations_dir": "migrations" }
+  ],
+  "ratelimits": [
+    { "name": "FORM_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
+  ],
+  "observability": { "enabled": true }
+
+  // Once the domain is active in this Cloudflare account, add a comma above and uncomment:
+  // "routes": [{ "pattern": "offbeatbackpackers.com", "custom_domain": true }],
+
+  // Optional: email each enquiry to the team. See HANDOVER.md, step 5.
+  // "send_email": [{ "name": "NOTIFY" }],
+  // "vars": { "NOTIFY_FROM": "site@offbeatbackpackers.com", "NOTIFY_TO": "someone@example.com" }
+}
