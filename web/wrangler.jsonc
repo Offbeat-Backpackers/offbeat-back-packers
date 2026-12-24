@@ -1,9 +1,10 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "offbeat-backpackers",
+  "account_id": "6249a9a03bf584f9419e23c7ad7c7201",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
-  "workers_dev": true,
+  "workers_dev": false,
   "assets": {
     "directory": "./out",
     "binding": "ASSETS",
@@ -12,18 +13,16 @@
     "run_worker_first": ["/api/*"]
   },
   "d1_databases": [
-    // database_id is filled in by the one-time setup. See HANDOVER.md, step 2.
-    { "binding": "DB", "database_name": "offbeat-backpackers", "migrations_dir": "migrations" }
+    { "binding": "DB", "database_name": "offbeat-backpackers", "database_id": "8d004779-1081-493f-8102-eafaa5892254", "migrations_dir": "migrations" }
   ],
   "ratelimits": [
     { "name": "FORM_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
   ],
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  "routes": [{ "pattern": "offbeatbackpackers.com", "custom_domain": true }]
 
-  // Once the domain is active in this Cloudflare account, add a comma above and uncomment:
-  // "routes": [{ "pattern": "offbeatbackpackers.com", "custom_domain": true }],
-
-  // Optional: email each enquiry to the team. See HANDOVER.md, step 5.
+  // Add a comma above and uncomment to
+  // email each enquiry to the team. See HANDOVER.md.
   // "send_email": [{ "name": "NOTIFY" }],
   // "vars": { "NOTIFY_FROM": "site@offbeatbackpackers.com", "NOTIFY_TO": "someone@example.com" }
 }

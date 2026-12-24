@@ -16,8 +16,8 @@ export default function Privacy() {
           <p>To send you launch news you asked for, to reply to you, and to help us decide where to open. We don’t sell your details or use them for anything else.</p>
           <h2>Where it lives</h2>
           <p>This site and its database run on Cloudflare, which processes the data for us and may do so outside India. Cloudflare also sees technical details such as your IP address in order to deliver and protect the site. We use your IP address briefly to limit repeated form submissions, and don’t save it with your details.</p>
-          <h2>Cookies</h2>
-          <p>We don’t set any advertising or tracking cookies.</p>
+          <h2>Cookies and visitor numbers</h2>
+          <p>We don’t set any advertising or tracking cookies. We use Cloudflare Web Analytics to count visits and see how fast pages load. It doesn’t use cookies.</p>
           <h2>Your choices</h2>
           <p>You can ask to see, correct or delete what we hold, or stop our emails, at any time. Use the <a href="/get-in-touch">contact form</a> and choose “My personal details”. We keep your details until you ask us to delete them or we no longer need them.</p>
           <p>Last updated 24 December 2026.</p>
