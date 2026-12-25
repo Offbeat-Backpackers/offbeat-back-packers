@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+/* Brand tokens. Everything on the site is built from these. */
+@theme {
+  --color-*: initial;
+  --color-rani: #d4106c;
+  --color-bottle: #0c3b2e;
+  --color-nimbu: #e3f04b;
+  --color-sky: #a9d3f7;
+  --color-chalk: #f7f7f2;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-display: var(--font-anek), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-hanken), system-ui, sans-serif;
+
+  /* One tempo for the whole site: quick, with a small overshoot, then still. */
+  --ease-beat: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-chalk font-sans text-[17px] leading-relaxed text-bottle antialiased; overflow-x: clip; }
+  h1, h2, h3 { @apply font-display font-extrabold leading-[0.95] tracking-tight text-balance; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  button { cursor: pointer; }
+}
+
+@utility wrap { @apply mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12; }
+@utility band { @apply py-20 md:py-32; }
+@utility title { @apply text-[clamp(2.6rem,6.4vw,6rem)]; }
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center bg-nimbu px-6 font-display text-xl font-bold text-bottle transition-transform duration-300 ease-beat hover:translate-y-1 active:translate-y-2 disabled:opacity-60;
+}
+@utility field {
+  @apply min-h-12 w-full border-2 border-bottle bg-white px-4 py-2.5 text-[17px] text-bottle placeholder:text-bottle/60;
+}
+@utility link { @apply underline decoration-2 underline-offset-4 hover:decoration-4; }
+
+/* The four-bar device: everything keeps time, one bar drops. */
+.bars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(6px, 1.2vw, 18px); overflow: hidden; }
+.bar { height: 86%; overflow: hidden; transition: transform 0.45s var(--ease-beat); }
+.bar[data-off="true"] { transform: translateY(16.3%); }
+.bar svg { display: block; width: 100%; height: 100%; }
+.bars-intro .bar { animation: count 0.42s var(--ease-beat) calc(0.25s + var(--i) * 0.2s) backwards; }
+@keyframes count { 50% { transform: translateY(9%); } }
+
+/* The itinerary that crosses itself out. Fully readable without JavaScript. */
+.plan-line { background: linear-gradient(currentColor, currentColor) 0 54% / 100% 0.07em no-repeat; opacity: 0.6; }
+.plan-anim .plan-line { background-size: 0 0.07em; opacity: 1; transition: background-size 0.5s ease-out, opacity 0.5s; }
+.plan-anim .plan-new { opacity: 0; transform: translateY(-0.5em); transition: opacity 0.3s 0.45s, transform 0.45s var(--ease-beat) 0.45s; }
+.plan-anim[data-on="true"] .plan-line { background-size: 100% 0.07em; opacity: 0.6; }
+.plan-anim[data-on="true"] .plan-new { opacity: 1; transform: none; }
+
+/* Tilted labels, moving ribbons and taped photos. */
+:root { --slat-gap: 0.375rem; }
+@media (min-width: 48rem) { :root { --slat-gap: 0.75rem; } }
+@utility sticker { @apply px-4 py-2 font-display text-lg font-extrabold shadow-[5px_5px_0_rgb(0_0_0/0.35)] md:text-2xl; }
+.ticker { animation: slide 28s linear infinite; }
+.ticker-reverse { animation-direction: reverse; }
+@keyframes slide { to { transform: translateX(-100%); } }
+html[data-paused] .ticker { animation-play-state: paused; }
+.snap-card { @apply bg-white p-3 pb-5 text-bottle shadow-[0_14px_30px_rgb(12_59_46/0.25)] transition-transform duration-300 ease-beat hover:rotate-0 hover:scale-[1.04]; }
+.tape::before { content: ""; position: absolute; top: -0.8rem; left: 50%; width: 6rem; height: 1.7rem; translate: -50% 0; rotate: -4deg; background: rgb(227 240 75 / 0.85); }
+
+.prose { @apply text-[19px] leading-[1.7]; }
+.prose > * + * { margin-top: 1.2em; }
+.prose h2 { @apply text-[2rem] leading-none; margin-top: 1.7em; }
+.prose ul { list-style: square; padding-left: 1.2em; }
+.prose li + li { margin-top: 0.6em; }
+.prose a { @apply link; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}
