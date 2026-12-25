@@ -5,7 +5,7 @@
 - Worker `offbeat-backpackers`, D1 database `offbeat-backpackers`, and the domain attached as a custom domain. The ids are in `wrangler.jsonc`.
 - A redirect rule sends `www` and plain `http` to `https://offbeatbackpackers.com`.
 - The domain is registered at GoDaddy and uses Cloudflare's nameservers. Two GoDaddy A records (`13.248.243.5` and `76.223.105.230`), which served its "Launching Soon" page, were removed.
-- The first release was published with the site's files packed inside the Worker, because of a limit in the setup it was published from. The first normal deploy below replaces it, and serves files faster and without using up the Worker's request allowance.
+- The releases so far (latest 25 December 2026) were published with the site's files packed inside the Worker, because of a limit in the setup they were published from. The package is 2.76 MB of the free plan's 3 MB, so there is little room for more photos that way. The first normal deploy below replaces it, and serves files faster and without using up the Worker's request allowance.
 
 ## Publish a change
 On a computer with Node 22, logged in to the brand's Cloudflare account:
